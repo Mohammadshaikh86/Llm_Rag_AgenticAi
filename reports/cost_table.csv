@@ -1,0 +1,9 @@
+Option / Design,Input Tokens/Q,Marginal Cost/Q,Monthly Cache Writes,Effective Cost/Q,Monthly Cost,Accuracy,Median Latency
+A,"650,000",Rs. 16.2900,Rs. 0.00,Rs. 16.2900,"Rs. 24,435.00",78.00%,48.0 s
+B,"650,000",Rs. 1.6650,"Rs. 1,950.00",Rs. 2.9650,"Rs. 4,447.50",78.00%,14.0 s
+C,"4,000",Rs. 0.1400,Rs. 0.00,Rs. 0.1400,Rs. 210.00,83.00%,3.0 s
+D,"9,000",Rs. 0.2650,Rs. 0.00,Rs. 0.2650,Rs. 397.50,87.00%,4.0 s
+Routed (proactive_hourly),"73,100",Rs. 0.4050,"Rs. 1,950.00",Rs. 1.7050,"Rs. 2,557.50",92.82%,4.0 s
+Routed (lazy_poisson),"73,100",Rs. 0.4050,"Rs. 1,391.32",Rs. 1.3325,"Rs. 1,998.82",92.82%,4.0 s
+Routed (batched_window),"73,100",Rs. 0.4050,Rs. 243.75,Rs. 0.5675,Rs. 851.25,92.82%,4.0 s
+Routed (pro_rata),"73,100",Rs. 0.4050,Rs. 195.00,Rs. 0.5350,Rs. 802.50,92.82%,4.0 s

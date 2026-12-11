@@ -1,0 +1,295 @@
+{
+  "config": {
+    "doc_tokens": 650000,
+    "input_price_per_m": 25.0,
+    "cached_input_price_per_m": 2.5,
+    "output_price_per_m": 100.0,
+    "output_tokens_per_q": 400,
+    "monthly_questions": 1500,
+    "working_hours_per_month": 120,
+    "synthesis_share": 0.1,
+    "rag_c_tokens": 4000,
+    "rag_d_tokens": 9000,
+    "synth_total": 15,
+    "synth_opt_a_correct": 9,
+    "synth_opt_d_correct": 5,
+    "lookup_total": 85,
+    "lookup_opt_a_correct": 69,
+    "lookup_opt_d_correct": 82,
+    "latency_a_s": 48.0,
+    "latency_b_s": 14.0,
+    "latency_c_s": 3.0,
+    "latency_d_s": 4.0
+  },
+  "options": {
+    "A": {
+      "option_id": "A",
+      "name": "Option A: Full Document (No Cache)",
+      "input_tokens_per_q": 650000,
+      "input_cost_per_q": 16.25,
+      "output_cost_per_q": 0.04,
+      "marginal_cost_per_q": 16.29,
+      "cache_write_cost_monthly": 0.0,
+      "effective_cost_per_q": 16.29,
+      "monthly_cost": 24435.0,
+      "accuracy_pct": 78.0,
+      "median_latency_s": 48.0,
+      "monthly_input_tokens": 975000000
+    },
+    "B": {
+      "option_id": "B",
+      "name": "Option B: Full Document (Prompt Cached)",
+      "input_tokens_per_q": 650000,
+      "input_cost_per_q": 1.625,
+      "output_cost_per_q": 0.04,
+      "marginal_cost_per_q": 1.665,
+      "cache_write_cost_monthly": 1950.0,
+      "effective_cost_per_q": 2.965,
+      "monthly_cost": 4447.5,
+      "accuracy_pct": 78.0,
+      "median_latency_s": 14.0,
+      "monthly_input_tokens": 975000000
+    },
+    "C": {
+      "option_id": "C",
+      "name": "Option C: RAG (Top 8 Chunks)",
+      "input_tokens_per_q": 4000,
+      "input_cost_per_q": 0.1,
+      "output_cost_per_q": 0.04,
+      "marginal_cost_per_q": 0.14,
+      "cache_write_cost_monthly": 0.0,
+      "effective_cost_per_q": 0.14,
+      "monthly_cost": 210.0,
+      "accuracy_pct": 83.0,
+      "median_latency_s": 3.0,
+      "monthly_input_tokens": 6000000
+    },
+    "D": {
+      "option_id": "D",
+      "name": "Option D: RAG (Top 8 Expanded Sections)",
+      "input_tokens_per_q": 9000,
+      "input_cost_per_q": 0.225,
+      "output_cost_per_q": 0.04,
+      "marginal_cost_per_q": 0.265,
+      "cache_write_cost_monthly": 0.0,
+      "effective_cost_per_q": 0.265,
+      "monthly_cost": 397.5,
+      "accuracy_pct": 87.0,
+      "median_latency_s": 4.0,
+      "monthly_input_tokens": 13500000
+    },
+    "Routed_Proactive": {
+      "option_id": "Routed (proactive_hourly)",
+      "name": "Routed Design (10% B + 90% D, proactive_hourly)",
+      "input_tokens_per_q": 73100.0,
+      "input_cost_per_q": 0.365,
+      "output_cost_per_q": 0.04,
+      "marginal_cost_per_q": 0.405,
+      "cache_write_cost_monthly": 1950.0,
+      "effective_cost_per_q": 1.705,
+      "monthly_cost": 2557.5,
+      "accuracy_pct": 92.82,
+      "median_latency_s": 4.0,
+      "monthly_input_tokens": 109650000.0
+    },
+    "Routed_Lazy": {
+      "option_id": "Routed (lazy_poisson)",
+      "name": "Routed Design (10% B + 90% D, lazy_poisson)",
+      "input_tokens_per_q": 73100.0,
+      "input_cost_per_q": 0.365,
+      "output_cost_per_q": 0.04,
+      "marginal_cost_per_q": 0.405,
+      "cache_write_cost_monthly": 1391.32,
+      "effective_cost_per_q": 1.332544,
+      "monthly_cost": 1998.82,
+      "accuracy_pct": 92.82,
+      "median_latency_s": 4.0,
+      "monthly_input_tokens": 109650000.0
+    },
+    "Routed_Batched": {
+      "option_id": "Routed (batched_window)",
+      "name": "Routed Design (10% B + 90% D, batched_window)",
+      "input_tokens_per_q": 73100.0,
+      "input_cost_per_q": 0.365,
+      "output_cost_per_q": 0.04,
+      "marginal_cost_per_q": 0.405,
+      "cache_write_cost_monthly": 243.75,
+      "effective_cost_per_q": 0.5675,
+      "monthly_cost": 851.25,
+      "accuracy_pct": 92.82,
+      "median_latency_s": 4.0,
+      "monthly_input_tokens": 109650000.0
+    },
+    "Routed_ProRata": {
+      "option_id": "Routed (pro_rata)",
+      "name": "Routed Design (10% B + 90% D, pro_rata)",
+      "input_tokens_per_q": 73100.0,
+      "input_cost_per_q": 0.365,
+      "output_cost_per_q": 0.04,
+      "marginal_cost_per_q": 0.405,
+      "cache_write_cost_monthly": 195.0,
+      "effective_cost_per_q": 0.535,
+      "monthly_cost": 802.5,
+      "accuracy_pct": 92.82,
+      "median_latency_s": 4.0,
+      "monthly_input_tokens": 109650000.0
+    }
+  },
+  "governance": [
+    {
+      "option_name": "Option A (Full Document)",
+      "tokens_per_query": 650000.0,
+      "share_of_corpus_pct": 100.0,
+      "monthly_tokens_sent": 975000000.0,
+      "staff_annexure_exposed_every_query": true,
+      "pii_reduction_vs_option_a_pct": 0.0,
+      "rbac_enforceable_pre_api": false
+    },
+    {
+      "option_name": "Option B (Full Document Cached)",
+      "tokens_per_query": 650000.0,
+      "share_of_corpus_pct": 100.0,
+      "monthly_tokens_sent": 975000000.0,
+      "staff_annexure_exposed_every_query": true,
+      "pii_reduction_vs_option_a_pct": 0.0,
+      "rbac_enforceable_pre_api": false
+    },
+    {
+      "option_name": "Option C (RAG Top-8 Chunks)",
+      "tokens_per_query": 4000.0,
+      "share_of_corpus_pct": 0.62,
+      "monthly_tokens_sent": 6000000.0,
+      "staff_annexure_exposed_every_query": false,
+      "pii_reduction_vs_option_a_pct": 99.38,
+      "rbac_enforceable_pre_api": true
+    },
+    {
+      "option_name": "Option D (RAG Expanded Sections)",
+      "tokens_per_query": 9000.0,
+      "share_of_corpus_pct": 1.38,
+      "monthly_tokens_sent": 13500000.0,
+      "staff_annexure_exposed_every_query": false,
+      "pii_reduction_vs_option_a_pct": 98.62,
+      "rbac_enforceable_pre_api": true
+    },
+    {
+      "option_name": "Routed (10% B + 90% D)",
+      "tokens_per_query": 73100.0,
+      "share_of_corpus_pct": 11.25,
+      "monthly_tokens_sent": 109650000.0,
+      "staff_annexure_exposed_every_query": false,
+      "pii_reduction_vs_option_a_pct": 88.75,
+      "rbac_enforceable_pre_api": true
+    },
+    {
+      "option_name": "Routed + PII Redaction & RBAC",
+      "tokens_per_query": 73100.0,
+      "share_of_corpus_pct": 11.25,
+      "monthly_tokens_sent": 109650000.0,
+      "staff_annexure_exposed_every_query": false,
+      "pii_reduction_vs_option_a_pct": 88.75,
+      "rbac_enforceable_pre_api": true
+    }
+  ],
+  "benchmark_simulation": [
+    {
+      "id": "Q1",
+      "query": "What is the B.Tech CSE annual intake capacity?",
+      "true_kind": "lookup",
+      "predicted_kind": "lookup",
+      "router_correct": true,
+      "target_option": "Option D (RAG Expanded Sections)",
+      "sections_used": [
+        "CR1",
+        "CR7"
+      ],
+      "option_a_pii_exposed": 21,
+      "routed_pii_exposed": 0,
+      "routed_cost_rs": 0.265
+    },
+    {
+      "id": "Q2",
+      "query": "What is the Student-Faculty Ratio and the regulatory norm?",
+      "true_kind": "lookup",
+      "predicted_kind": "lookup",
+      "router_correct": true,
+      "target_option": "Option D (RAG Expanded Sections)",
+      "sections_used": [
+        "CR2",
+        "CR6"
+      ],
+      "option_a_pii_exposed": 21,
+      "routed_pii_exposed": 0,
+      "routed_cost_rs": 0.265
+    },
+    {
+      "id": "Q3",
+      "query": "How large is the Central Computing & AI Lab and what GPUs does it have?",
+      "true_kind": "lookup",
+      "predicted_kind": "lookup",
+      "router_correct": true,
+      "target_option": "Option D (RAG Expanded Sections)",
+      "sections_used": [
+        "CR4"
+      ],
+      "option_a_pii_exposed": 21,
+      "routed_pii_exposed": 0,
+      "routed_cost_rs": 0.265
+    },
+    {
+      "id": "Q4",
+      "query": "What was the 2025 batch placement percentage and median CTC?",
+      "true_kind": "lookup",
+      "predicted_kind": "lookup",
+      "router_correct": true,
+      "target_option": "Option D (RAG Expanded Sections)",
+      "sections_used": [
+        "CR5",
+        "CR1"
+      ],
+      "option_a_pii_exposed": 21,
+      "routed_pii_exposed": 0,
+      "routed_cost_rs": 0.265
+    },
+    {
+      "id": "Q5",
+      "query": "Which criteria across the entire report lack complete evidence or have pending audit items?",
+      "true_kind": "synthesis",
+      "predicted_kind": "synthesis",
+      "router_correct": true,
+      "target_option": "Option B (Cached Full Context)",
+      "sections_used": [
+        "CR1",
+        "CR2",
+        "CR3",
+        "CR4",
+        "CR5",
+        "CR6",
+        "CR7"
+      ],
+      "option_a_pii_exposed": 21,
+      "routed_pii_exposed": 0,
+      "routed_cost_rs": 1.665
+    },
+    {
+      "id": "Q6",
+      "query": "Summarize all sustainability, research funding, and governance readiness gaps across the SSR.",
+      "true_kind": "synthesis",
+      "predicted_kind": "synthesis",
+      "router_correct": true,
+      "target_option": "Option B (Cached Full Context)",
+      "sections_used": [
+        "CR1",
+        "CR2",
+        "CR3",
+        "CR4",
+        "CR5",
+        "CR6",
+        "CR7"
+      ],
+      "option_a_pii_exposed": 21,
+      "routed_pii_exposed": 0,
+      "routed_cost_rs": 1.665
+    }
+  ]
+}
